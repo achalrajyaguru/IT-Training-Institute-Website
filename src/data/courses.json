@@ -1,0 +1,363 @@
+[
+  {
+    "slug": "python-programming",
+    "title": "Python Programming",
+    "category": "Programming",
+    "icon": "filetype-py",
+    "featured": true,
+    "level": "Beginner",
+    "duration": "8 weeks",
+    "hours": 64,
+    "mode": "Classroom or online",
+    "fee": 18000,
+    "summary": "Go from zero to writing real Python: scripts, automation, files, APIs and a small project you can show in interviews.",
+    "skills": ["python", "automation", "oop", "apis"],
+    "outcomes": [
+      "Write clean, readable Python using functions, classes and modules",
+      "Automate boring tasks like renaming files, reading Excel sheets and sending emails",
+      "Work with JSON and REST APIs",
+      "Debug and test your own code with pytest",
+      "Build and present a complete mini project"
+    ],
+    "modules": [
+      { "title": "Python basics", "topics": ["Installing Python and VS Code", "Variables, types and operators", "Conditions and loops", "Strings and string formatting"] },
+      { "title": "Data structures", "topics": ["Lists, tuples, sets and dictionaries", "Comprehensions", "Sorting and searching", "Choosing the right structure"] },
+      { "title": "Functions and modules", "topics": ["Defining functions, arguments and return values", "Scope and closures", "Packages and pip", "Virtual environments"] },
+      { "title": "Object-oriented Python", "topics": ["Classes and objects", "Inheritance and composition", "Dunder methods", "Exceptions and custom errors"] },
+      { "title": "Working with the outside world", "topics": ["Reading and writing files", "CSV, JSON and Excel", "Calling REST APIs with requests", "Basic web scraping"] },
+      { "title": "Testing and the final project", "topics": ["Writing tests with pytest", "Git basics", "Project: build an automation tool", "Code review and demo day"] }
+    ],
+    "prerequisites": ["Comfortable using a computer", "No programming experience needed"],
+    "careers": ["Python Developer", "Automation Engineer", "QA Automation", "Junior Data Analyst"]
+  },
+  {
+    "slug": "data-analytics",
+    "title": "Data Analytics with Python, SQL and Power BI",
+    "category": "Data & AI",
+    "icon": "bar-chart-line",
+    "featured": true,
+    "level": "Beginner to intermediate",
+    "duration": "12 weeks",
+    "hours": 96,
+    "mode": "Classroom or online",
+    "fee": 32000,
+    "summary": "Learn the full analyst toolkit: clean data with Excel and pandas, query it with SQL, and present it in Power BI dashboards.",
+    "skills": ["sql", "excel", "pandas", "power bi", "business analytics"],
+    "outcomes": [
+      "Clean and reshape messy data in Excel and pandas",
+      "Write SQL queries with joins, grouping and window functions",
+      "Build interactive Power BI dashboards for business users",
+      "Explain findings clearly to non-technical stakeholders",
+      "Finish three portfolio projects on real public datasets"
+    ],
+    "modules": [
+      { "title": "Excel for analysts", "topics": ["Formulas, lookups and pivot tables", "Data cleaning techniques", "Charts that make a point", "What-if analysis"] },
+      { "title": "SQL from scratch", "topics": ["SELECT, WHERE and ORDER BY", "Joins and subqueries", "GROUP BY and aggregates", "Window functions and CTEs"] },
+      { "title": "Python for data", "topics": ["pandas DataFrames", "Cleaning, merging and reshaping", "Exploratory analysis", "Visualisation with matplotlib and seaborn"] },
+      { "title": "Statistics you'll actually use", "topics": ["Averages, spread and distributions", "Correlation vs causation", "A/B testing basics", "Sampling and confidence"] },
+      { "title": "Power BI dashboards", "topics": ["Loading and modelling data", "DAX measures", "Designing a dashboard people use", "Publishing and sharing"] },
+      { "title": "Capstone", "topics": ["Pick a business problem", "End-to-end analysis", "Dashboard and write-up", "Present to a review panel"] }
+    ],
+    "prerequisites": ["Basic Excel", "Comfort with school-level maths"],
+    "careers": ["Data Analyst", "Business Analyst", "MIS Executive", "Reporting Analyst"]
+  },
+  {
+    "slug": "ai-machine-learning",
+    "title": "AI and Machine Learning",
+    "category": "Data & AI",
+    "icon": "cpu",
+    "featured": true,
+    "level": "Intermediate",
+    "duration": "16 weeks",
+    "hours": 128,
+    "mode": "Online with weekend labs",
+    "fee": 48000,
+    "summary": "Build, evaluate and deploy machine learning models, then work with deep learning and large language models on practical projects.",
+    "skills": ["machine learning", "scikit-learn", "deep learning", "pytorch", "llm", "artificial intelligence"],
+    "outcomes": [
+      "Frame a business problem as a machine learning task",
+      "Train and tune models with scikit-learn",
+      "Build neural networks with PyTorch",
+      "Use large language model APIs and build a retrieval-based chatbot",
+      "Deploy a model behind a simple web API"
+    ],
+    "modules": [
+      { "title": "Maths refresher", "topics": ["Linear algebra for ML", "Probability basics", "Gradient descent intuition", "NumPy in practice"] },
+      { "title": "Classic machine learning", "topics": ["Regression and classification", "Decision trees and random forests", "Model evaluation and cross-validation", "Feature engineering"] },
+      { "title": "Unsupervised learning", "topics": ["Clustering", "Dimensionality reduction", "Anomaly detection", "Recommendation basics"] },
+      { "title": "Deep learning", "topics": ["Neural networks from scratch", "PyTorch fundamentals", "CNNs for images", "Transfer learning"] },
+      { "title": "Working with LLMs", "topics": ["Prompting and evaluation", "Embeddings and vector search", "Building a RAG chatbot", "Cost, safety and limitations"] },
+      { "title": "Deployment and capstone", "topics": ["Saving and serving models with FastAPI", "Docker basics", "Monitoring models in production", "Capstone project and demo"] }
+    ],
+    "prerequisites": ["Python basics (our Python course or equivalent)", "School-level maths"],
+    "careers": ["Machine Learning Engineer", "Data Scientist", "AI Engineer", "ML Ops Engineer"]
+  },
+  {
+    "slug": "full-stack-web-development",
+    "title": "Full-Stack Web Development (MERN)",
+    "category": "Web Development",
+    "icon": "window-stack",
+    "featured": true,
+    "level": "Beginner to intermediate",
+    "duration": "20 weeks",
+    "hours": 160,
+    "mode": "Classroom or online",
+    "fee": 45000,
+    "summary": "HTML, CSS and JavaScript through to React, Node.js, Express and MongoDB. You'll build and deploy three full applications.",
+    "skills": ["html", "css", "javascript", "react", "node", "mongodb", "web design"],
+    "outcomes": [
+      "Build responsive, accessible pages with HTML, CSS and Bootstrap",
+      "Write modern JavaScript and understand how the browser works",
+      "Build single-page apps in React",
+      "Create REST APIs with Node.js, Express and MongoDB",
+      "Deploy full-stack apps with authentication"
+    ],
+    "modules": [
+      { "title": "Web foundations", "topics": ["Semantic HTML", "CSS layout with Flexbox and Grid", "Responsive design", "Accessibility basics"] },
+      { "title": "JavaScript", "topics": ["Language fundamentals", "DOM and events", "Async code, promises and fetch", "Modules and tooling"] },
+      { "title": "React", "topics": ["Components, props and state", "Hooks", "Routing", "Forms and data fetching"] },
+      { "title": "Back end with Node.js", "topics": ["Express and REST design", "MongoDB and Mongoose", "Authentication with JWT", "Validation and error handling"] },
+      { "title": "Shipping it", "topics": ["Git and GitHub workflow", "Testing front end and back end", "Deploying to the cloud", "Performance basics"] },
+      { "title": "Capstone", "topics": ["Plan a product", "Build it in a team", "Code reviews", "Demo day"] }
+    ],
+    "prerequisites": ["Comfortable using a computer", "No coding experience needed"],
+    "careers": ["Full-Stack Developer", "Front-End Developer", "React Developer", "Node.js Developer"]
+  },
+  {
+    "slug": "java-full-stack",
+    "title": "Java Full Stack with Spring Boot",
+    "category": "Programming",
+    "icon": "cup-hot",
+    "featured": true,
+    "level": "Beginner to intermediate",
+    "duration": "20 weeks",
+    "hours": 160,
+    "mode": "Classroom or online",
+    "fee": 42000,
+    "summary": "Core Java, OOP, JDBC and Hibernate, then Spring Boot microservices with a React front end. Prepares you for OCP Java certification too.",
+    "skills": ["java", "spring boot", "hibernate", "microservices", "ocjp", "j2ee"],
+    "outcomes": [
+      "Write solid object-oriented Java",
+      "Work with collections, streams and concurrency",
+      "Build REST APIs with Spring Boot and Spring Data JPA",
+      "Split an app into microservices",
+      "Be ready for the Oracle Certified Professional Java exam"
+    ],
+    "modules": [
+      { "title": "Core Java", "topics": ["Syntax, types and control flow", "OOP: classes, interfaces, inheritance", "Exceptions", "Collections framework"] },
+      { "title": "Advanced Java", "topics": ["Generics", "Streams and lambdas", "Multithreading basics", "File I/O"] },
+      { "title": "Databases", "topics": ["SQL with MySQL", "JDBC", "Hibernate and JPA", "Transactions"] },
+      { "title": "Spring Boot", "topics": ["Dependency injection", "REST controllers", "Spring Data JPA", "Spring Security basics"] },
+      { "title": "Microservices", "topics": ["Service design", "Service discovery and config", "Docker", "Testing with JUnit and Mockito"] },
+      { "title": "Front end and capstone", "topics": ["React essentials", "Connecting to your API", "Capstone project", "OCP exam practice"] }
+    ],
+    "prerequisites": ["Comfortable using a computer", "Some programming exposure helps but isn't required"],
+    "careers": ["Java Developer", "Spring Boot Developer", "Back-End Engineer", "Full-Stack Java Developer"]
+  },
+  {
+    "slug": "c-cpp-programming",
+    "title": "C and C++ Programming",
+    "category": "Programming",
+    "icon": "terminal",
+    "featured": false,
+    "level": "Beginner",
+    "duration": "10 weeks",
+    "hours": 70,
+    "mode": "Classroom",
+    "fee": 14000,
+    "summary": "The fundamentals every engineer should know: memory, pointers, data structures and modern C++. Ideal for engineering students.",
+    "skills": ["c", "c++", "data structures", "algorithms", "stl"],
+    "outcomes": [
+      "Understand how programs use memory, pointers and the stack",
+      "Implement core data structures from scratch",
+      "Write modern C++ with classes, templates and the STL",
+      "Solve interview-style problems with confidence"
+    ],
+    "modules": [
+      { "title": "C fundamentals", "topics": ["Types, operators and control flow", "Functions and recursion", "Arrays and strings", "Pointers"] },
+      { "title": "Memory and structures", "topics": ["Dynamic memory", "Structs and unions", "File handling", "Debugging with gdb"] },
+      { "title": "Data structures", "topics": ["Linked lists", "Stacks and queues", "Trees", "Hashing"] },
+      { "title": "Modern C++", "topics": ["Classes and RAII", "Operator overloading", "Templates", "Smart pointers"] },
+      { "title": "STL and problem solving", "topics": ["Containers and algorithms", "Complexity analysis", "Common interview patterns", "Mock coding rounds"] }
+    ],
+    "prerequisites": ["None. Good for first and second year engineering students"],
+    "careers": ["Software Engineer", "Embedded Developer", "Systems Programmer"]
+  },
+  {
+    "slug": "dotnet-csharp",
+    "title": ".NET Development with C#",
+    "category": "Programming",
+    "icon": "microsoft",
+    "featured": false,
+    "level": "Beginner to intermediate",
+    "duration": "16 weeks",
+    "hours": 128,
+    "mode": "Classroom or online",
+    "fee": 38000,
+    "summary": "C#, ASP.NET Core and Entity Framework for building web apps and APIs the way enterprise teams do.",
+    "skills": ["c#", ".net", "asp.net core", "entity framework", "sql server"],
+    "outcomes": [
+      "Write idiomatic C# with LINQ and async/await",
+      "Build MVC web apps and Web APIs with ASP.NET Core",
+      "Use Entity Framework Core with SQL Server",
+      "Deploy a .NET app to Azure"
+    ],
+    "modules": [
+      { "title": "C# essentials", "topics": ["Types and control flow", "Classes, interfaces and records", "Collections and LINQ", "Async and await"] },
+      { "title": "Data access", "topics": ["SQL Server basics", "Entity Framework Core", "Migrations", "Repository pattern"] },
+      { "title": "ASP.NET Core", "topics": ["MVC and Razor Pages", "Web API design", "Authentication and authorization", "Dependency injection"] },
+      { "title": "Quality and delivery", "topics": ["Unit testing with xUnit", "Logging and configuration", "Deploying to Azure", "CI basics"] },
+      { "title": "Capstone", "topics": ["Line-of-business app", "Code review", "Demo"] }
+    ],
+    "prerequisites": ["Comfortable using a computer"],
+    "careers": [".NET Developer", "C# Developer", "Back-End Engineer"]
+  },
+  {
+    "slug": "php-laravel",
+    "title": "PHP and Laravel",
+    "category": "Web Development",
+    "icon": "filetype-php",
+    "featured": false,
+    "level": "Beginner to intermediate",
+    "duration": "12 weeks",
+    "hours": 96,
+    "mode": "Classroom or online",
+    "fee": 26000,
+    "summary": "Build dynamic websites and admin panels with PHP, MySQL and Laravel, plus WordPress customisation for client work.",
+    "skills": ["php", "laravel", "mysql", "wordpress"],
+    "outcomes": [
+      "Write modern PHP with Composer",
+      "Build CRUD apps with Laravel and MySQL",
+      "Create secure login, roles and file uploads",
+      "Customise WordPress themes and plugins for clients"
+    ],
+    "modules": [
+      { "title": "PHP basics", "topics": ["Syntax and control flow", "Forms and sessions", "Working with MySQL", "Security basics"] },
+      { "title": "Modern PHP", "topics": ["OOP in PHP", "Composer and autoloading", "Namespaces", "Error handling"] },
+      { "title": "Laravel", "topics": ["Routing and controllers", "Blade templates", "Eloquent ORM", "Authentication"] },
+      { "title": "WordPress", "topics": ["Theme structure", "Custom post types", "Writing a plugin", "Performance and security"] },
+      { "title": "Capstone", "topics": ["Client-style project", "Deployment to shared hosting and VPS", "Demo"] }
+    ],
+    "prerequisites": ["Basic HTML and CSS"],
+    "careers": ["PHP Developer", "Laravel Developer", "WordPress Developer"]
+  },
+  {
+    "slug": "digital-marketing-seo",
+    "title": "Digital Marketing and SEO",
+    "category": "Marketing",
+    "icon": "graph-up-arrow",
+    "featured": false,
+    "level": "Beginner",
+    "duration": "8 weeks",
+    "hours": 56,
+    "mode": "Classroom or online",
+    "fee": 20000,
+    "summary": "Search engine optimisation, Google Ads, social media and analytics, taught with live campaigns on a real budget.",
+    "skills": ["seo", "google ads", "social media", "analytics", "content marketing"],
+    "outcomes": [
+      "Run a full SEO audit and fix what matters",
+      "Plan and run Google Ads and Meta Ads campaigns",
+      "Measure results with Google Analytics 4",
+      "Build a content and social media calendar"
+    ],
+    "modules": [
+      { "title": "Marketing foundations", "topics": ["Customer personas", "Funnels", "Choosing channels", "Setting goals and KPIs"] },
+      { "title": "SEO", "topics": ["Keyword research", "On-page and technical SEO", "Link building", "Local SEO"] },
+      { "title": "Paid ads", "topics": ["Google Search and Display ads", "Meta Ads", "Budgeting and bidding", "Landing pages that convert"] },
+      { "title": "Social and content", "topics": ["Content strategy", "Instagram and LinkedIn", "Email marketing", "Copywriting basics"] },
+      { "title": "Analytics and capstone", "topics": ["GA4 and Search Console", "Reporting", "Live campaign project"] }
+    ],
+    "prerequisites": ["None"],
+    "careers": ["Digital Marketing Executive", "SEO Specialist", "Performance Marketer", "Social Media Manager"]
+  },
+  {
+    "slug": "cloud-devops-aws",
+    "title": "Cloud and DevOps on AWS",
+    "category": "Cloud & DevOps",
+    "icon": "cloud-check",
+    "featured": true,
+    "level": "Intermediate",
+    "duration": "14 weeks",
+    "hours": 112,
+    "mode": "Online with weekend labs",
+    "fee": 40000,
+    "summary": "Linux, AWS, Docker, Kubernetes, Terraform and CI/CD pipelines. Prepares you for the AWS Solutions Architect Associate exam.",
+    "skills": ["aws", "cloud computing", "docker", "kubernetes", "terraform", "ci/cd", "linux"],
+    "outcomes": [
+      "Run and troubleshoot Linux servers",
+      "Design and deploy applications on AWS",
+      "Containerise apps with Docker and run them on Kubernetes",
+      "Manage infrastructure as code with Terraform",
+      "Build CI/CD pipelines with GitHub Actions"
+    ],
+    "modules": [
+      { "title": "Linux and networking", "topics": ["Shell essentials", "Users, permissions and processes", "Networking basics", "Bash scripting"] },
+      { "title": "AWS core services", "topics": ["IAM", "EC2, VPC and load balancers", "S3 and RDS", "Cost management"] },
+      { "title": "Containers", "topics": ["Docker images and containers", "Docker Compose", "Kubernetes basics", "Amazon EKS"] },
+      { "title": "Infrastructure as code", "topics": ["Terraform fundamentals", "Modules and state", "Environments", "Security best practices"] },
+      { "title": "CI/CD and monitoring", "topics": ["GitHub Actions pipelines", "Blue-green deployments", "CloudWatch", "Incident basics"] },
+      { "title": "Capstone and certification", "topics": ["Deploy a production-style app", "AWS SAA practice exams", "Interview prep"] }
+    ],
+    "prerequisites": ["Basic programming in any language", "Comfort with the command line helps"],
+    "careers": ["Cloud Engineer", "DevOps Engineer", "Site Reliability Engineer", "AWS Solutions Architect"]
+  },
+  {
+    "slug": "big-data-engineering",
+    "title": "Big Data Engineering",
+    "category": "Data & AI",
+    "icon": "database",
+    "featured": false,
+    "level": "Advanced",
+    "duration": "14 weeks",
+    "hours": 112,
+    "mode": "Online with weekend labs",
+    "fee": 44000,
+    "summary": "Build data pipelines with Hadoop, Spark, Kafka and Airflow, and model data in a cloud warehouse.",
+    "skills": ["big data", "hadoop", "spark", "kafka", "airflow", "etl", "data engineering"],
+    "outcomes": [
+      "Understand distributed storage and processing",
+      "Write batch and streaming jobs in PySpark",
+      "Build ETL pipelines and schedule them with Airflow",
+      "Model data for analytics in a cloud warehouse"
+    ],
+    "modules": [
+      { "title": "Foundations", "topics": ["Data engineering roles", "Advanced SQL", "Data modelling", "Python for pipelines"] },
+      { "title": "Hadoop ecosystem", "topics": ["HDFS", "MapReduce concepts", "Hive", "File formats: Parquet and Avro"] },
+      { "title": "Apache Spark", "topics": ["RDDs and DataFrames", "Spark SQL", "Performance tuning", "Structured Streaming"] },
+      { "title": "Streaming and orchestration", "topics": ["Kafka", "Airflow DAGs", "Data quality checks", "Monitoring pipelines"] },
+      { "title": "Cloud data platforms", "topics": ["Warehouses and lakehouses", "dbt basics", "Cost and governance", "Capstone pipeline"] }
+    ],
+    "prerequisites": ["Python and SQL", "Our Data Analytics course or equivalent experience"],
+    "careers": ["Data Engineer", "Big Data Developer", "ETL Developer", "Analytics Engineer"]
+  },
+  {
+    "slug": "software-testing",
+    "title": "Software Testing: Manual and Automation",
+    "category": "Testing",
+    "icon": "bug",
+    "featured": false,
+    "level": "Beginner",
+    "duration": "10 weeks",
+    "hours": 80,
+    "mode": "Classroom or online",
+    "fee": 22000,
+    "summary": "Learn how testing works in real teams, then automate it with Selenium, Playwright and API testing tools.",
+    "skills": ["software testing", "selenium", "playwright", "api testing", "jira", "qa"],
+    "outcomes": [
+      "Write clear test cases and bug reports",
+      "Work in an Agile team using Jira",
+      "Automate web tests with Selenium and Playwright",
+      "Test REST APIs with Postman",
+      "Be ready for the ISTQB Foundation exam"
+    ],
+    "modules": [
+      { "title": "Testing fundamentals", "topics": ["SDLC and STLC", "Test design techniques", "Writing test cases", "Defect life cycle"] },
+      { "title": "Agile and tools", "topics": ["Scrum basics", "Jira", "Test management", "SQL for testers"] },
+      { "title": "Web automation", "topics": ["Java or Python for testers", "Selenium WebDriver", "Page Object Model", "Playwright"] },
+      { "title": "API and performance", "topics": ["Postman", "REST Assured", "JMeter basics", "Running tests in CI"] },
+      { "title": "Capstone", "topics": ["Test a real web app end to end", "ISTQB practice", "Interview prep"] }
+    ],
+    "prerequisites": ["None"],
+    "careers": ["QA Engineer", "Test Automation Engineer", "SDET"]
+  }
+]
