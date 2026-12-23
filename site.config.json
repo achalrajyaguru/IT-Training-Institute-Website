@@ -1,0 +1,18 @@
+{
+  "name": "Kodeshala",
+  "legalName": "Kodeshala Learning Pvt. Ltd.",
+  "tagline": "Job-ready tech skills, taught by people who build software for a living.",
+  "url": "https://achalrajyaguru.github.io/IT-Training-Institute-Website",
+  "email": "hello@kodeshala.example",
+  "phone": "+91 79 4000 1234",
+  "phoneHref": "+917940001234",
+  "whatsapp": "917940001234",
+  "address": "4th Floor, Sapphire Business Park, SG Highway, Ahmedabad, Gujarat 380054",
+  "hours": "Mon to Sat, 9:30 am to 7:00 pm",
+  "formEndpoint": "",
+  "social": {
+    "linkedin": "https://www.linkedin.com/",
+    "instagram": "https://www.instagram.com/",
+    "youtube": "https://www.youtube.com/"
+  }
+}

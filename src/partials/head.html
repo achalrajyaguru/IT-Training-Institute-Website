@@ -1,0 +1,19 @@
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{page.title}} | {{site.name}}</title>
+  <meta name="description" content="{{page.description}}">
+  <link rel="canonical" href="{{page.canonical}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{site.name}}">
+  <meta property="og:title" content="{{page.title}} | {{site.name}}">
+  <meta property="og:description" content="{{page.description}}">
+  <meta property="og:url" content="{{page.canonical}}">
+  <meta name="theme-color" content="#4338ca">
+  <link rel="icon" href="{{root}}assets/img/favicon.svg" type="image/svg+xml">
+  <!-- Follow the visitor's light/dark preference before first paint to avoid a flash. -->
+  <script>
+    document.documentElement.setAttribute("data-bs-theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+  <link rel="stylesheet" href="{{root}}assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="{{root}}assets/vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{{root}}assets/css/main.css">
