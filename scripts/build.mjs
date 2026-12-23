@@ -55,7 +55,9 @@ export async function build({ outDir = path.join(ROOT, "dist"), srcDir = path.jo
   const written = [];
   async function emit(relPath, layoutName, meta, body, extra = {}) {
     // Pages link to each other relatively so the site works from any folder.
-    const root = relPath.includes("/") ? "../" : "";
+    // The 404 page is the exception: GitHub Pages serves it at whatever URL
+    // was requested (maybe /courses/typo/), so it needs absolute links.
+    const root = meta.absoluteLinks === "true" ? site.url + "/" : relPath.includes("/") ? "../" : "";
     const vars = {
       ...shared,
       root,
