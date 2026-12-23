@@ -17,5 +17,9 @@ jobs:
       - run: npm ci
       - name: Build
         run: npm run build
-      - name: Unit tests
+      - name: Check links, titles and placeholder text
+        run: npm run check
+      - name: Validate HTML
+        run: npm run lint:html
+      - name: Unit and site tests
         run: npm test
