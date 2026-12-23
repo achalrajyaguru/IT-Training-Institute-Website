@@ -1,0 +1,39 @@
+---
+title: All Courses
+description: Browse courses in programming, data and AI, web development, cloud, digital marketing and software testing. Classroom and online batches.
+nav: courses
+---
+<section class="page-header">
+  <div class="container">
+    <h1>Courses</h1>
+    <p class="lead text-body-secondary mb-0">{{courseCount}} job-focused programs. Every one ends with a capstone project and placement support.</p>
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="container">
+    <div class="row g-3 align-items-center mb-4">
+      <div class="col-lg-4">
+        <label class="visually-hidden" for="courseSearch">Search courses</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+          <input class="form-control" id="courseSearch" type="search" placeholder="Search, e.g. python, react, sql" autocomplete="off">
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="d-flex flex-wrap gap-2 justify-content-lg-end" role="group" aria-label="Filter by category">
+{{{categoryFilters}}}
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4" id="courseGrid">
+{{{allCourseCards}}}
+    </div>
+    <p class="text-center text-body-secondary py-5" id="noResults" hidden>
+      No courses match that search. <a href="contact.html">Tell us what you're looking for</a> and we'll point you in the right direction.
+    </p>
+  </div>
+</section>
+
+{{> cta}}
