@@ -1,0 +1,65 @@
+---
+nav: courses
+---
+<section class="page-header">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{root}}index.html">Home</a></li>
+        <li class="breadcrumb-item"><a href="{{root}}courses.html">Courses</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{course.title}}</li>
+      </ol>
+    </nav>
+    <div class="d-flex align-items-center gap-3">
+      <span class="course-icon course-icon-lg" aria-hidden="true"><i class="bi bi-{{course.icon}}"></i></span>
+      <div>
+        <span class="badge text-bg-light border">{{course.category}}</span>
+        <h1 class="mt-1 mb-0">{{course.title}}</h1>
+      </div>
+    </div>
+    <p class="lead text-body-secondary mt-3 mb-0">{{course.summary}}</p>
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-8">
+        <h2 class="h4">What you'll be able to do</h2>
+        {{{course.outcomesList}}}
+
+        <h2 class="h4 mt-5">Syllabus</h2>
+        <p class="text-body-secondary">{{course.moduleCount}} modules, {{course.hours}} hours of live teaching plus lab time.</p>
+        <div class="accordion" id="syllabus">
+{{{course.syllabus}}}
+        </div>
+
+        <h2 class="h4 mt-5">Before you start</h2>
+        {{{course.prerequisitesList}}}
+
+        <h2 class="h4 mt-5">Roles this prepares you for</h2>
+        {{{course.careersList}}}
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="card course-facts sticky-lg-top">
+          <div class="card-body">
+            <p class="fs-3 fw-bold mb-0">{{course.feeFormatted}}</p>
+            <p class="small text-body-secondary">Inclusive of taxes. EMI available.</p>
+            <dl class="row small mb-4">
+              <dt class="col-5">Duration</dt><dd class="col-7">{{course.duration}}</dd>
+              <dt class="col-5">Hours</dt><dd class="col-7">{{course.hours}} live hours</dd>
+              <dt class="col-5">Level</dt><dd class="col-7">{{course.level}}</dd>
+              <dt class="col-5">Format</dt><dd class="col-7">{{course.mode}}</dd>
+              <dt class="col-5">Batches</dt><dd class="col-7">Weekday and weekend</dd>
+            </dl>
+            <a class="btn btn-primary w-100 mb-2" href="{{root}}contact.html?course={{course.slug}}">Enquire about this course</a>
+            <a class="btn btn-outline-secondary w-100" href="{{root}}contact.html?course={{course.slug}}&amp;type=demo">Book a free demo class</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{{> cta}}
