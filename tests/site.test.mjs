@@ -63,3 +63,10 @@ test("contact form offers every course", async () => {
   assert.match(html, /<option value="data-analytics">/);
   assert.match(html, /<option value="software-testing">/);
 });
+
+test("home page planner and network point at real courses", async () => {
+  const html = await read("index.html");
+  assert.match(html, /<form class="card planner" action="courses.html" method="get">/);
+  assert.match(html, /<option value="Data Analyst">/);
+  assert.match(html, /<a class="route" href="courses\/python-programming.html">/);
+});

@@ -5,10 +5,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { formatFee } from "../scripts/lib/components.mjs";
+import { formatFee, lineClass, roleOptions } from "../scripts/lib/components.mjs";
 
 const courses = JSON.parse(readFileSync(new URL("../src/data/courses.json", import.meta.url), "utf8"));
 const icons = readFileSync(new URL("../node_modules/bootstrap-icons/font/bootstrap-icons.css", import.meta.url), "utf8");
+
+const css = readFileSync(new URL("../src/assets/css/main.css", import.meta.url), "utf8");
 
 const REQUIRED = ["slug", "title", "category", "icon", "level", "duration", "hours", "mode", "fee", "summary"];
 const LISTS = ["skills", "outcomes", "modules", "prerequisites", "careers"];
@@ -53,4 +55,16 @@ test("at least three courses are featured on the home page", () => {
 test("fees are formatted the Indian way", () => {
   assert.equal(formatFee(45000), "₹45,000");
   assert.equal(formatFee(150000), "₹1,50,000");
+});
+
+test("every category has its own line colour", () => {
+  assert.equal(lineClass("Data & AI"), "line-data-ai");
+  for (const category of new Set(courses.map((c) => c.category))) {
+    assert.ok(css.includes(`.${lineClass(category)} {`), `no line colour in main.css for "${category}"`);
+  }
+});
+
+test("the journey planner lists each role once", () => {
+  const html = roleOptions([{ careers: ["QA Engineer", "Data Analyst"] }, { careers: ["Data Analyst"] }]);
+  assert.equal(html, '<option value="Data Analyst">Data Analyst</option>\n<option value="QA Engineer">QA Engineer</option>');
 });

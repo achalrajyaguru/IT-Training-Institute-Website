@@ -50,6 +50,7 @@ export async function build({ outDir = path.join(ROOT, "dist"), srcDir = path.jo
     allCourseCards: null, // filled per page, depends on root
     categoryFilters: c.categoryFilters(courses),
     courseOptions: c.courseOptions(courses),
+    roleOptions: c.roleOptions(courses),
   };
 
   const written = [];
@@ -62,10 +63,7 @@ export async function build({ outDir = path.join(ROOT, "dist"), srcDir = path.jo
       ...shared,
       root,
       allCourseCards: courses.map((course) => c.courseCard(course, root)).join("\n"),
-      featuredCourseCards: courses
-        .filter((course) => course.featured)
-        .map((course) => c.courseCard(course, root))
-        .join("\n"),
+      networkMap: c.networkMap(courses.filter((course) => course.featured), root),
       page: { ...meta, path: relPath, canonical: new URL(relPath, site.url + "/").href },
       ...extra,
     };
@@ -96,6 +94,7 @@ export async function build({ outDir = path.join(ROOT, "dist"), srcDir = path.jo
       course: {
         ...course,
         feeFormatted: c.formatFee(course.fee),
+        lineClass: c.lineClass(course.category),
         outcomesList: c.list(course.outcomes, "check-list"),
         prerequisitesList: c.list(course.prerequisites, "mb-0"),
         careersList: c.list(course.careers, "list-unstyled mb-0 d-flex flex-wrap gap-2 tag-list"),
