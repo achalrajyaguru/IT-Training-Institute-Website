@@ -1,0 +1,107 @@
+---
+title: Contact Us
+description: Book a free demo class, ask about a course, or request a corporate or campus training proposal. We reply within one working day.
+nav: contact
+---
+<section class="page-header">
+  <div class="container">
+    <span class="eyebrow">Contact</span>
+    <h1 class="mt-2">Let's talk</h1>
+    <p class="lead text-body-secondary mb-0">Ask about a course, book a free demo class, or tell us about your team's training needs. We reply within one working day.</p>
+  </div>
+</section>
+
+<section class="section pt-4">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <form id="contactForm" class="card card-body p-4" novalidate data-endpoint="{{site.formEndpoint}}">
+          <div class="row g-3">
+            <div class="col-12">
+              <fieldset>
+                <legend class="form-label">I'm enquiring as</legend>
+                <div class="d-flex flex-wrap gap-3">
+                  <div class="form-check"><input class="form-check-input" type="radio" name="type" id="typeIndividual" value="individual" checked><label class="form-check-label" for="typeIndividual">An individual</label></div>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="type" id="typeDemo" value="demo"><label class="form-check-label" for="typeDemo">Booking a demo class</label></div>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="type" id="typeCorporate" value="corporate"><label class="form-check-label" for="typeCorporate">A company</label></div>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="type" id="typeUniversity" value="university"><label class="form-check-label" for="typeUniversity">A college or university</label></div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="name">Full name</label>
+              <input class="form-control" id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80">
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-control" id="email" name="email" type="email" autocomplete="email" required maxlength="120">
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="phone">Phone</label>
+              <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" required pattern="[0-9+()\- ]{7,20}">
+              <div class="invalid-feedback">Please enter a phone number we can call you on.</div>
+            </div>
+            <div class="col-md-6" id="orgField" hidden>
+              <label class="form-label" for="organisation">Company or institution</label>
+              <input class="form-control" id="organisation" name="organisation" type="text" autocomplete="organization" maxlength="120">
+              <div class="invalid-feedback">Please tell us which organisation you're from.</div>
+            </div>
+            <div class="col-md-6" id="courseField">
+              <label class="form-label" for="course">Course you're interested in</label>
+              <select class="form-select" id="course" name="course">
+                <option value="">Not sure yet</option>
+{{{courseOptions}}}
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="message">Message <span class="text-body-secondary">(optional)</span></label>
+              <textarea class="form-control" id="message" name="message" rows="4" maxlength="2000" placeholder="Your background, preferred batch timing, team size, anything that helps."></textarea>
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="consent" name="consent" required>
+                <label class="form-check-label" for="consent">I agree to be contacted by phone or email about this enquiry.</label>
+                <div class="invalid-feedback">We need your permission to get back to you.</div>
+              </div>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-primary btn-lg" type="submit">Send enquiry</button>
+            </div>
+          </div>
+        </form>
+        <div class="alert alert-success mt-3" id="formSuccess" role="status" hidden>
+          <strong>Thanks, we've got your enquiry.</strong> Someone from our team will call or email you within one working day.
+        </div>
+        <div class="alert alert-danger mt-3" id="formError" role="alert" hidden>
+          Something went wrong sending your enquiry. Please try again, or call us on <a href="tel:{{site.phoneHref}}">{{site.phone}}</a>.
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card card-body p-4 mb-4">
+          <h2 class="h5">Visit our centre</h2>
+          <p class="text-body-secondary mb-3">{{site.address}}</p>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><i class="bi bi-telephone me-2 text-primary" aria-hidden="true"></i><a href="tel:{{site.phoneHref}}">{{site.phone}}</a></li>
+            <li class="mb-2"><i class="bi bi-whatsapp me-2 text-primary" aria-hidden="true"></i><a href="https://wa.me/{{site.whatsapp}}" rel="noopener" target="_blank">Chat on WhatsApp</a></li>
+            <li class="mb-2"><i class="bi bi-envelope me-2 text-primary" aria-hidden="true"></i><a href="mailto:{{site.email}}">{{site.email}}</a></li>
+            <li><i class="bi bi-clock me-2 text-primary" aria-hidden="true"></i>{{site.hours}}</li>
+          </ul>
+        </div>
+        <div class="card card-body p-4">
+          <h2 class="h5">Quick answers</h2>
+          <dl class="mb-0 small">
+            <dt>Can I pay in instalments?</dt>
+            <dd class="text-body-secondary">Yes. Most courses can be paid in 2 or 3 instalments, and we work with lenders for no-cost EMI.</dd>
+            <dt>Do you offer online batches?</dt>
+            <dd class="text-body-secondary">Every course has a live online option with the same trainers and projects.</dd>
+            <dt>What if I miss a class?</dt>
+            <dd class="text-body-secondary mb-0">All sessions are recorded, and you can attend the same topic in the next batch at no cost.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
