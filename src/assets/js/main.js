@@ -12,7 +12,11 @@
     var buttons = document.querySelectorAll("[data-filter]");
     var items = grid.querySelectorAll(".course-item");
     var noResults = document.getElementById("noResults");
+    var routeNote = document.getElementById("routeNote");
+    var params = new URLSearchParams(location.search);
     var category = "all";
+    // "from" comes from the home page journey planner, e.g. ?from=beginner&q=Data+Analyst
+    var level = (params.get("from") || "").toLowerCase();
 
     var apply = function () {
       var words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -21,12 +25,33 @@
         var text = item.getAttribute("data-search");
         var match =
           (category === "all" || item.getAttribute("data-category") === category) &&
+          (!level || item.getAttribute("data-level").indexOf(level) !== -1) &&
           words.every(function (w) { return text.indexOf(w) !== -1; });
         item.hidden = !match;
         if (match) shown++;
       });
       noResults.hidden = shown > 0;
+      return shown;
     };
+
+    // Planner routes can be too narrow (say, "already in tech" to a beginner-only
+    // role). Then drop the level and say so instead of showing nothing.
+    var showRoute = function () {
+      if (!level) return;
+      routeNote.hidden = false;
+      if (apply() === 0) {
+        level = "";
+        routeNote.querySelector("[data-route-text]").textContent =
+          "No course on this route matches that starting level, so here is every course that gets you there.";
+        routeNote.querySelector("button").hidden = true;
+        apply();
+      }
+    };
+    routeNote.querySelector("button").addEventListener("click", function () {
+      level = "";
+      routeNote.hidden = true;
+      apply();
+    });
 
     buttons.forEach(function (button) {
       button.addEventListener("click", function () {
@@ -43,11 +68,10 @@
     search.addEventListener("input", apply);
 
     // Allow linking straight to a search, e.g. courses.html?q=python
-    var q = new URLSearchParams(location.search).get("q");
-    if (q) {
-      search.value = q;
-      apply();
-    }
+    var q = params.get("q");
+    if (q) search.value = q;
+    if (level) showRoute();
+    else if (q) apply();
   }
 
   // ---------- Contact form ----------

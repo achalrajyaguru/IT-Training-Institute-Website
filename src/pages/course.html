@@ -1,7 +1,7 @@
 ---
 nav: courses
 ---
-<section class="page-header">
+<section class="page-header {{course.lineClass}}">
   <div class="container">
     <nav aria-label="Breadcrumb">
       <ol class="breadcrumb">
@@ -10,18 +10,16 @@ nav: courses
         <li class="breadcrumb-item active" aria-current="page">{{course.title}}</li>
       </ol>
     </nav>
-    <div class="d-flex align-items-center gap-3">
-      <span class="course-icon course-icon-lg" aria-hidden="true"><i class="bi bi-{{course.icon}}"></i></span>
-      <div>
-        <span class="badge text-bg-light border">{{course.category}}</span>
-        <h1 class="mt-1 mb-0">{{course.title}}</h1>
-      </div>
+    <span class="line-tag">{{course.category}} line</span>
+    <div class="course-heading mt-2">
+      <span class="roundel" aria-hidden="true"></span>
+      <h1 class="mb-0">{{course.title}}</h1>
     </div>
     <p class="lead text-body-secondary mt-3 mb-0">{{course.summary}}</p>
   </div>
 </section>
 
-<section class="section pt-4">
+<section class="section pt-4 {{course.lineClass}}">
   <div class="container">
     <div class="row g-5">
       <div class="col-lg-8">
@@ -29,10 +27,10 @@ nav: courses
         {{{course.outcomesList}}}
 
         <h2 class="h4 mt-5">Syllabus</h2>
-        <p class="text-body-secondary">{{course.moduleCount}} modules, {{course.hours}} hours of live teaching plus lab time.</p>
-        <div class="accordion" id="syllabus">
+        <p class="text-body-secondary">{{course.moduleCount}} stops, {{course.hours}} hours of live teaching plus lab time. The line ends at your capstone.</p>
+        <ol class="strip mt-4">
 {{{course.syllabus}}}
-        </div>
+        </ol>
 
         <h2 class="h4 mt-5">Before you start</h2>
         {{{course.prerequisitesList}}}
