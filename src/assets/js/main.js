@@ -49,4 +49,81 @@
       apply();
     }
   }
+
+  // ---------- Contact form ----------
+
+  var form = document.getElementById("contactForm");
+  if (form) {
+    var params = new URLSearchParams(location.search);
+    var orgField = document.getElementById("orgField");
+    var orgInput = document.getElementById("organisation");
+    var courseField = document.getElementById("courseField");
+    var success = document.getElementById("formSuccess");
+    var failure = document.getElementById("formError");
+
+    // Companies and universities need an organisation name; the course
+    // picker only makes sense for individuals.
+    var syncType = function () {
+      var type = form.querySelector('input[name="type"]:checked').value;
+      var isOrg = type === "corporate" || type === "university";
+      orgField.hidden = !isOrg;
+      orgInput.required = isOrg;
+      courseField.hidden = isOrg;
+    };
+    form.querySelectorAll('input[name="type"]').forEach(function (radio) {
+      radio.addEventListener("change", syncType);
+    });
+
+    // Prefill from links like contact.html?course=python-programming&type=demo
+    var type = params.get("type");
+    var radio = type && form.querySelector('input[name="type"][value="' + CSS.escape(type) + '"]');
+    if (radio) radio.checked = true;
+    var course = params.get("course");
+    var select = document.getElementById("course");
+    if (course && select.querySelector('option[value="' + CSS.escape(course) + '"]')) select.value = course;
+    syncType();
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      success.hidden = true;
+      failure.hidden = true;
+      if (!form.checkValidity()) {
+        form.classList.add("was-validated");
+        var firstInvalid = form.querySelector(":invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      var button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+
+      var done = function (ok) {
+        button.disabled = false;
+        if (ok) {
+          form.reset();
+          form.classList.remove("was-validated");
+          syncType();
+          success.hidden = false;
+          success.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          failure.hidden = false;
+        }
+      };
+
+      // shortcut: with no "formEndpoint" in site.config.json, submissions are
+      // only validated and thanked, not sent anywhere. Set one before launch.
+      var endpoint = form.getAttribute("data-endpoint");
+      if (!endpoint) {
+        done(true);
+        return;
+      }
+      fetch(endpoint, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      })
+        .then(function (res) { done(res.ok); })
+        .catch(function () { done(false); });
+    });
+  }
 })();
