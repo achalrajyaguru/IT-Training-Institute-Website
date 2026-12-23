@@ -1,76 +1,130 @@
 /*
  * Site styles on top of Bootstrap 5.3.
  *
- * Colours are set through Bootstrap's own CSS variables where possible, so
- * light and dark mode both work without duplicating every rule. Brand colours
- * live in the :root block below; change them there to re-theme the site.
+ * The look borrows from metro and transit signage: a white signboard ground,
+ * thick ink rules, white station roundels, and one line colour per course
+ * category. Courses are drawn as lines and their modules as stops.
+ *
+ * Colours are tokens in the :root block; dark mode swaps the same tokens.
  */
+
+@font-face {
+  font-family: "Red Hat Display";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../fonts/red-hat-display-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20B9, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Red Hat Display";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../fonts/red-hat-display-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Red Hat Text";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/red-hat-text-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+20B9, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Red Hat Text";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/red-hat-text-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 :root,
 [data-bs-theme="light"] {
-  --brand: #4338ca;
-  --brand-rgb: 67, 56, 202;
-  --brand-dark: #3730a3;
-  --accent: #0d9488;
-  --bs-primary: var(--brand);
-  --bs-primary-rgb: var(--brand-rgb);
-  --bs-link-color: var(--brand);
-  --bs-link-color-rgb: var(--brand-rgb);
-  --bs-link-hover-color: var(--brand-dark);
-  --surface-alt: #f6f7fb;
-  --hero-from: #eef2ff;
-  --hero-to: #f0fdfa;
+  --ground: #f4f5f2;
+  --board: #ffffff;
+  --ink: #14181f;
+  --ink-soft: #4a5260;
+  --rule: 3px;
+  --action: #d10027;
+  --action-ink: #ffffff;
+  --action-hover: #a8001f;
+
+  --bs-body-bg: var(--ground);
+  --bs-body-bg-rgb: 244, 245, 242;
+  --bs-body-color: var(--ink);
+  --bs-secondary-color: var(--ink-soft);
+  --bs-border-color: var(--ink);
+  --bs-border-color-translucent: rgba(20, 24, 31, 0.18);
+  --bs-link-color: #0b5ea8;
+  --bs-link-color-rgb: 11, 94, 168;
+  --bs-link-hover-color: var(--ink);
+  --bs-primary: var(--action);
+  --bs-primary-rgb: 209, 0, 39;
+  --bs-font-sans-serif: "Red Hat Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 [data-bs-theme="dark"] {
-  --brand: #818cf8;
-  --brand-rgb: 129, 140, 248;
-  --brand-dark: #a5b4fc;
-  --accent: #2dd4bf;
-  --bs-primary: var(--brand);
-  --bs-primary-rgb: var(--brand-rgb);
-  --bs-link-color: var(--brand);
-  --bs-link-color-rgb: var(--brand-rgb);
-  --bs-link-hover-color: var(--brand-dark);
-  --surface-alt: #161a23;
-  --hero-from: #1e1b4b;
-  --hero-to: #042f2e;
+  /* The network at night: a dark board, the same line colours lifted a little. */
+  --ground: #0f1217;
+  --board: #171b22;
+  --ink: #eef0f2;
+  --ink-soft: #a9b0bb;
+  --action: #ff3b5c;
+  --action-ink: #14181f;
+  --action-hover: #ff6b84;
+
+  --bs-body-bg: var(--ground);
+  --bs-body-bg-rgb: 15, 18, 23;
+  --bs-body-color: var(--ink);
+  --bs-secondary-color: var(--ink-soft);
+  --bs-border-color: var(--ink);
+  --bs-border-color-translucent: rgba(238, 240, 242, 0.2);
+  --bs-link-color: #6cb6ff;
+  --bs-link-color-rgb: 108, 182, 255;
+  --bs-link-hover-color: var(--ink);
+  --bs-primary: var(--action);
+  --bs-primary-rgb: 255, 59, 92;
+  color-scheme: dark;
 }
+
+/* One line colour per course category (class comes from lineClass() in components.mjs). */
+.line-programming { --line: #0067b1; }
+.line-data-ai { --line: #d10027; }
+.line-web-development { --line: #00873e; }
+.line-cloud-devops { --line: #d86f00; }
+.line-marketing { --line: #7a3e9d; }
+.line-testing { --line: #00838f; }
+[data-bs-theme="dark"] .line-programming { --line: #3d9be9; }
+[data-bs-theme="dark"] .line-data-ai { --line: #ff4d6a; }
+[data-bs-theme="dark"] .line-web-development { --line: #2fc06d; }
+[data-bs-theme="dark"] .line-cloud-devops { --line: #ffa033; }
+[data-bs-theme="dark"] .line-marketing { --line: #b57fd6; }
+[data-bs-theme="dark"] .line-testing { --line: #2ec4d0; }
 
 body {
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--bs-font-sans-serif);
+  background: var(--ground);
+  color: var(--ink);
 }
+h1, h2, h3, h4, .h1, .h2, .h3, .h4, .h5, .h6, .display-1, .display-5, .brand-name {
+  font-family: "Red Hat Display", var(--bs-font-sans-serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h1, .h1 { font-weight: 800; }
+h2, h3, h4, .h4, .h5, .h6 { font-weight: 700; }
+p { text-wrap: pretty; }
 
-/* Bootstrap's .btn-primary uses fixed colours; point it at the brand instead. */
-.btn-primary {
-  --bs-btn-bg: var(--brand);
-  --bs-btn-border-color: var(--brand);
-  --bs-btn-hover-bg: var(--brand-dark);
-  --bs-btn-hover-border-color: var(--brand-dark);
-  --bs-btn-active-bg: var(--brand-dark);
-  --bs-btn-active-border-color: var(--brand-dark);
-}
-[data-bs-theme="dark"] .btn-primary {
-  --bs-btn-color: #111;
-  --bs-btn-hover-color: #111;
-  --bs-btn-active-color: #111;
-}
-.btn-outline-primary {
-  --bs-btn-color: var(--brand);
-  --bs-btn-border-color: var(--brand);
-  --bs-btn-hover-bg: var(--brand);
-  --bs-btn-hover-border-color: var(--brand);
-  --bs-btn-active-bg: var(--brand);
-  --bs-btn-active-border-color: var(--brand);
-}
-.text-primary {
-  color: var(--brand) !important;
-}
+::selection { background: var(--ink); color: var(--ground); }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
+a { text-underline-offset: 0.2em; }
+a[href^="tel:"] { white-space: nowrap; } /* keep phone numbers on one line */
 
-/* Keep phone numbers on one line (handled here instead of &nbsp; in the config). */
-a[href^="tel:"] {
-  white-space: nowrap;
-}
+.text-body-secondary { color: var(--ink-soft) !important; }
+.text-primary { color: var(--action) !important; }
 
 .skip-link {
   position: absolute;
@@ -78,199 +132,417 @@ a[href^="tel:"] {
   left: 0.5rem;
   z-index: 2000;
   padding: 0.5rem 1rem;
-  background: var(--bs-body-bg);
-  border-radius: 0.375rem;
+  background: var(--board);
+  border: var(--rule) solid var(--ink);
+  border-radius: 0.5rem;
 }
 
-/* ---------- Header ---------- */
+/* ---------- Buttons and form controls ---------- */
 
-.site-header {
-  background: rgba(var(--bs-body-bg-rgb), 0.92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--bs-border-color-translucent);
+.btn {
+  --bs-btn-border-width: var(--rule);
+  --bs-btn-border-radius: 0.625rem;
+  --bs-btn-font-weight: 700;
+  font-family: "Red Hat Display", var(--bs-font-sans-serif);
 }
-.brand-name {
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.btn-primary {
+  --bs-btn-color: var(--action-ink);
+  --bs-btn-bg: var(--action);
+  --bs-btn-border-color: var(--action);
+  --bs-btn-hover-color: var(--action-ink);
+  --bs-btn-hover-bg: var(--action-hover);
+  --bs-btn-hover-border-color: var(--action-hover);
+  --bs-btn-active-color: var(--action-ink);
+  --bs-btn-active-bg: var(--action-hover);
+  --bs-btn-active-border-color: var(--action-hover);
+  --bs-btn-disabled-color: var(--action-ink);
+  --bs-btn-disabled-bg: var(--action);
+  --bs-btn-disabled-border-color: var(--action);
 }
-.navbar .nav-link[aria-current="page"] {
-  color: var(--brand);
-  font-weight: 600;
+.btn-outline-primary,
+.btn-outline-secondary {
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-color: var(--ground);
+  --bs-btn-hover-bg: var(--ink);
+  --bs-btn-hover-border-color: var(--ink);
+  --bs-btn-active-color: var(--ground);
+  --bs-btn-active-bg: var(--ink);
+  --bs-btn-active-border-color: var(--ink);
 }
+.btn-light {
+  /* Only used on the always-dark CTA banner, so these stay fixed in both themes. */
+  --bs-btn-bg: #f4f5f2;
+  --bs-btn-color: #14181f;
+  --bs-btn-border-color: #f4f5f2;
+  --bs-btn-hover-bg: #ffffff;
+  --bs-btn-hover-border-color: #ffffff;
+  --bs-btn-hover-color: #14181f;
+}
+.form-control,
+.form-select,
+.input-group-text {
+  border: 2px solid var(--ink);
+  border-radius: 0.625rem;
+  background-color: var(--board);
+  color: var(--ink);
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(var(--bs-primary-rgb), 0.35);
+}
+.form-label { font-weight: 700; }
+.form-check-input { border: 2px solid var(--ink); }
+.form-check-input:checked { background-color: var(--ink); border-color: var(--ink); }
+[data-bs-theme="dark"] .form-check-input:checked { background-color: var(--action); border-color: var(--action); }
 
-/* ---------- Sections ---------- */
-
-.section {
-  padding: 4.5rem 0;
-}
-.section-alt {
-  background: var(--surface-alt);
-}
-.section-title {
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.eyebrow {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.page-header {
-  padding: 3.5rem 0 2.5rem;
-  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
-}
-.page-header h1 {
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.page-header .breadcrumb {
-  font-size: 0.875rem;
-}
-.narrow {
-  max-width: 40rem;
-}
-
-/* ---------- Home hero ---------- */
-
-.hero {
-  padding: 5rem 0;
-  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
-}
-.hero h1 {
-  letter-spacing: -0.03em;
-}
-.hero-card {
-  background: var(--bs-body-bg);
-  border: 1px solid var(--bs-border-color-translucent);
-  border-radius: 1rem;
-  padding: 1.5rem;
-  box-shadow: 0 1.5rem 3rem rgba(var(--brand-rgb), 0.12);
-}
-.hero-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.9rem;
-  line-height: 1.7;
-  background: #0f172a;
-  color: #e2e8f0;
-  border-radius: 0.75rem;
-  padding: 1.25rem;
-  overflow-x: auto;
-}
-.c-key { color: #c084fc; }
-.c-fn { color: #60a5fa; }
-.c-str { color: #86efac; }
-.c-num { color: #fbbf24; }
-
-.stat-number {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--brand);
-}
-.stat-label {
-  font-size: 0.8rem;
-  color: var(--bs-secondary-color);
-}
-.stat-box {
-  background: var(--bs-body-bg);
-  border: 1px solid var(--bs-border-color-translucent);
-  border-radius: 0.75rem;
-  padding: 1.25rem 0.75rem;
-  height: 100%;
-}
-
-/* ---------- Cards ---------- */
+/* ---------- Signboards (cards) ---------- */
 
 .card {
-  border-color: var(--bs-border-color-translucent);
-  border-radius: 0.875rem;
+  --bs-card-bg: var(--board);
+  --bs-card-border-width: var(--rule);
+  --bs-card-border-color: var(--ink);
+  --bs-card-border-radius: 1rem;
+  --bs-card-inner-border-radius: calc(1rem - var(--rule));
 }
-.course-card,
-.audience-card {
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+.card-footer { border-top: 2px solid var(--bs-border-color-translucent); }
+.accordion {
+  --bs-accordion-border-color: var(--ink);
+  --bs-accordion-border-width: 2px;
+  --bs-accordion-bg: var(--board);
+  --bs-accordion-active-bg: var(--ground);
+  --bs-accordion-active-color: var(--ink);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 3px rgba(var(--bs-primary-rgb), 0.35);
 }
-.course-card:hover,
-.audience-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08);
-}
-.course-icon,
-.audience-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.75rem;
-  font-size: 1.4rem;
-  color: var(--brand);
-  background: rgba(var(--brand-rgb), 0.1);
-}
-.course-icon-lg {
-  width: 4rem;
-  height: 4rem;
-  font-size: 2rem;
-}
-.course-facts {
-  top: 6rem;
-}
+.accordion-button { font-weight: 700; }
+.alert { border-width: 2px; border-radius: 0.75rem; }
 
-/* ---------- Lists, steps, testimonials ---------- */
+/* ---------- Header and footer ---------- */
 
-.check-list {
-  list-style: none;
-  padding-left: 0;
+.site-header {
+  background: var(--board);
+  border-bottom: var(--rule) solid var(--ink);
 }
-.check-list li {
-  position: relative;
-  padding-left: 1.75rem;
-  margin-bottom: 0.6rem;
+.brand-name { font-weight: 800; font-size: 1.4rem; }
+.navbar .nav-link { color: var(--ink); font-weight: 600; }
+.navbar .nav-link:hover { color: var(--ink); text-decoration: underline; }
+.navbar .nav-link[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--action);
 }
-.check-list li::before {
-  content: "\F272"; /* bootstrap-icons check2 */
-  font-family: "bootstrap-icons";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
+.navbar-toggler { border: 2px solid var(--ink); }
+
+/* The footer is always the dark board, in both themes. */
+.site-footer {
+  padding: 3.5rem 0 2rem;
+  background: #14181f;
+  color: #e7e9ec;
 }
-.tag-list li {
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
-  background: rgba(var(--brand-rgb), 0.1);
-  color: var(--brand);
-  font-size: 0.875rem;
+[data-bs-theme="dark"] .site-footer { background: #07090c; border-top: var(--rule) solid #39404b; }
+.site-footer a { color: #e7e9ec; text-decoration: none; }
+.site-footer a:hover { color: #ffffff; text-decoration: underline; }
+.footer-heading {
+  font-family: "Red Hat Display", var(--bs-font-sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1rem;
 }
-.step-number {
+.footer-links li { margin-bottom: 0.5rem; }
+.footer-muted { color: #aab1bb; }
+.footer-rule { border-color: #39404b; opacity: 1; margin: 2rem 0 1.5rem; }
+.footer-social {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
+  border: 2px solid #e7e9ec;
+}
+.site-footer .footer-social:hover { background: #ffffff; color: #14181f; text-decoration: none; }
+
+/* ---------- Sections ---------- */
+
+.section { padding: 4.5rem 0; }
+.section-alt {
+  background: var(--board);
+  border-top: var(--rule) solid var(--ink);
+  border-bottom: var(--rule) solid var(--ink);
+}
+.section-title { font-weight: 800; }
+.page-header {
+  padding: 3.5rem 0 2.5rem;
+  background: var(--board);
+  border-bottom: var(--rule) solid var(--ink);
+}
+.page-header h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+.page-header .breadcrumb { font-size: 0.9rem; }
+.narrow { max-width: 40rem; }
+
+/* ---------- Station roundels and line tags ---------- */
+
+.roundel {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--board);
+  border: 4px solid var(--line, var(--ink));
+}
+
+.line-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.7rem 0.2rem 0.3rem;
+  border-radius: 999px;
+  background: var(--line, var(--ink));
+  color: #ffffff;
+  font-size: 0.8rem;
   font-weight: 700;
-  color: #fff;
-  background: var(--brand);
+  line-height: 1.4;
 }
-[data-bs-theme="dark"] .step-number {
-  color: #111;
+.line-tag::before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: currentColor;
 }
+[data-bs-theme="dark"] .line-tag { color: #0f1217; }
+
+/* A horizontal stretch of line with evenly spaced stops. */
+.track {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 1.6rem;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 0.55rem no-repeat;
+  border-radius: 999px;
+}
+.track .roundel { width: 1rem; height: 1rem; border-width: 3px; border-color: var(--ink); }
+
+/* ---------- Home: journey planner and network map ---------- */
+
+.home-top { padding: 3rem 0 4rem; }
+.planner { padding: 2rem; }
+.planner h1 {
+  font-size: clamp(2.3rem, 4.4vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.planner-field { display: flex; align-items: center; gap: 0.75rem; }
+.planner-field .form-select { font-size: 1.05rem; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+.planner-from .roundel { --line: var(--ink); }
+.planner-to .roundel { --line: var(--action); }
+
+.network { list-style: none; padding: 0; margin: 0; }
+.network li + li { margin-top: 1.1rem; }
+/* Stagger the lines a little so the block reads as a map, not a list. */
+@media (min-width: 992px) {
+  .network li:nth-child(2) { margin-left: 5%; }
+  .network li:nth-child(3) { margin-left: 10%; }
+  .network li:nth-child(4) { margin-left: 3%; }
+  .network li:nth-child(5) { margin-left: 8%; }
+  .network li:nth-child(6) { margin-left: 13%; }
+}
+.route {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "name name" "track terminus";
+  column-gap: 0.75rem;
+  row-gap: 0.1rem;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+.route-name { grid-area: name; font-weight: 700; font-size: 0.9rem; color: var(--ink-soft); }
+.route .track { grid-area: track; }
+.terminus {
+  grid-area: terminus;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "Red Hat Display", var(--bs-font-sans-serif);
+  font-weight: 800;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+.terminus .roundel { width: 1.6rem; height: 1.6rem; border-width: 6px; }
+.route:hover, .route:focus-visible { color: var(--ink); }
+.route:hover .route-name, .route:focus-visible .route-name { color: var(--ink); text-decoration: underline; }
+.network-key { font-size: 0.85rem; color: var(--ink-soft); }
+
+/* Three audience lines */
+.audience-line {
+  display: block;
+  height: 100%;
+  padding: 1.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--board);
+  border: var(--rule) solid var(--ink);
+  border-radius: 1rem;
+}
+.audience-line .track { margin-bottom: 1.25rem; }
+.audience-line:hover { color: var(--ink); }
+.audience-line:hover h3 { text-decoration: underline; }
+.audience-students { --line: #0067b1; }
+.audience-companies { --line: #d86f00; }
+.audience-universities { --line: #7a3e9d; }
+[data-bs-theme="dark"] .audience-students { --line: #3d9be9; }
+[data-bs-theme="dark"] .audience-companies { --line: #ffa033; }
+[data-bs-theme="dark"] .audience-universities { --line: #b57fd6; }
+
+/* Numbered steps drawn as stations on one line. */
+.steps { position: relative; }
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--board);
+  border: 5px solid var(--ink);
+  font-family: "Red Hat Display", var(--bs-font-sans-serif);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  z-index: 1;
+}
+@media (min-width: 992px) {
+  .steps > li { position: relative; }
+  .steps > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.05rem;
+    left: 3rem;
+    right: -0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--ink);
+  }
+}
+
+/* ---------- Course cards ---------- */
+
+.course-card { overflow: hidden; }
+.course-card .card-body { padding: 1rem 1.25rem 1.25rem; }
+.course-card .track { margin: -0.25rem 0 1rem; }
+.course-card h3 a { color: var(--ink); text-decoration: none; }
+.course-card:hover h3 a { text-decoration: underline; }
+.course-card:focus-within { outline: 3px solid var(--action); outline-offset: 3px; }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 0 1.25rem;
+  margin: 0;
+  font-size: 0.85rem;
+}
+.facts dt { grid-row: 1; font-weight: 400; color: var(--ink-soft); }
+.facts dd { grid-row: 2; margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fee {
+  font-family: "Red Hat Display", var(--bs-font-sans-serif);
+  font-weight: 800;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.card-go { font-weight: 700; font-size: 0.9rem; }
+
+/* Catalog filter buttons carry their line colour. */
+[data-filter] .roundel { width: 0.8rem; height: 0.8rem; border-width: 3px; margin-right: 0.35rem; vertical-align: -0.05rem; }
+.route-note { border: 2px solid var(--ink); border-radius: 0.75rem; background: var(--board); padding: 0.75rem 1rem; }
+
+/* ---------- Course page: the syllabus as a strip map ---------- */
+
+.course-heading { display: flex; align-items: center; gap: 1rem; }
+.course-heading .roundel { width: 2.6rem; height: 2.6rem; border-width: 9px; }
+.strip { list-style: none; padding: 0; margin: 0; position: relative; }
+.strip::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.55rem;
+  width: 0.55rem;
+  background: var(--line);
+  border-radius: 999px;
+}
+.stop { position: relative; padding-left: 2.75rem; padding-bottom: 1.75rem; }
+.stop:last-child { padding-bottom: 0; }
+.stop > .roundel {
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-width: 5px;
+  border-color: var(--ink);
+}
+.stop-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--ink-soft); }
+.stop h3 { font-size: 1.15rem; margin: 0 0 0.35rem; }
+.stop ul { margin: 0; padding-left: 1.1rem; color: var(--ink-soft); }
+.stop-terminus > .roundel { border-color: var(--line); border-width: 7px; }
+.course-facts { top: 6rem; }
+.course-facts dt { font-weight: 400; color: var(--ink-soft); }
+.course-facts dd { font-weight: 700; }
+
+/* ---------- Lists and the rest ---------- */
+
+.check-list { list-style: none; padding-left: 0; }
+.check-list li { position: relative; padding-left: 1.75rem; margin-bottom: 0.6rem; }
+.check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  border: 3px solid var(--line, var(--ink));
+  background: var(--board);
+}
+.tag-list li {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.stat-box {
+  background: var(--board);
+  border: var(--rule) solid var(--ink);
+  border-radius: 1rem;
+  padding: 1.25rem 0.75rem;
+  height: 100%;
+}
+.stat-number {
+  font-family: "Red Hat Display", var(--bs-font-sans-serif);
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label { font-size: 0.85rem; color: var(--ink-soft); }
+
 .testimonial {
-  background: var(--bs-body-bg);
-  border: 1px solid var(--bs-border-color-translucent);
-  border-radius: 0.875rem;
+  background: var(--board);
+  border: var(--rule) solid var(--ink);
+  border-radius: 1rem;
   padding: 1.5rem;
   margin: 0;
 }
-.testimonial blockquote {
-  font-size: 1rem;
-}
+.testimonial blockquote { font-size: 1.05rem; }
 .team-card {
-  background: var(--bs-body-bg);
-  border: 1px solid var(--bs-border-color-translucent);
-  border-radius: 0.875rem;
+  background: var(--board);
+  border: var(--rule) solid var(--ink);
+  border-radius: 1rem;
   padding: 1.5rem;
   height: 100%;
 }
@@ -281,72 +553,48 @@ a[href^="tel:"] {
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, var(--brand), var(--accent));
+  font-family: "Red Hat Display", var(--bs-font-sans-serif);
+  font-weight: 800;
+  background: var(--board);
+  border: 5px solid var(--ink);
 }
-.placement-table th {
-  white-space: nowrap;
+.table {
+  --bs-table-bg: var(--board);
+  --bs-table-hover-bg: var(--ground);
+  --bs-table-border-color: var(--bs-border-color-translucent);
 }
-
-/* ---------- CTA and footer ---------- */
+.placement-table th { white-space: nowrap; }
 
 .cta-banner {
   padding: 2.5rem;
   border-radius: 1rem;
-  color: #fff;
-  background: linear-gradient(135deg, #4338ca, #0d9488);
+  background: #14181f;
+  color: #f4f5f2;
+}
+[data-bs-theme="dark"] .cta-banner { background: var(--board); border: var(--rule) solid #39404b; }
+
+@media (max-width: 767.98px) {
+  .section { padding: 3rem 0; }
+  .home-top { padding: 1.5rem 0 3rem; }
+  .planner { padding: 1.5rem; }
+  /* Phones: give the line the full width and hang the terminus under its end. */
+  .route { grid-template-columns: 1fr; grid-template-areas: "name" "track" "terminus"; }
+  .terminus { font-size: 0.95rem; justify-self: end; margin-top: -0.2rem; }
+  .cta-banner { padding: 1.75rem; }
 }
 
-.site-footer {
-  padding: 3.5rem 0 2rem;
-  background: #0f172a;
-  color: #e2e8f0;
-}
-.site-footer a {
-  color: #e2e8f0;
-  text-decoration: none;
-}
-.site-footer a:hover {
-  color: #fff;
-  text-decoration: underline;
-}
-.footer-heading {
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #94a3b8;
-  margin-bottom: 1rem;
-}
-.footer-links li {
-  margin-bottom: 0.5rem;
-}
-.footer-muted {
-  color: #94a3b8;
-}
-.footer-rule {
-  border-color: #334155;
-  opacity: 1;
-  margin: 2rem 0 1.5rem;
-}
-.footer-social {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  background: #1e293b;
-}
-.site-footer .footer-social:hover {
-  background: var(--brand);
-  text-decoration: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .course-card,
-  .audience-card {
-    transition: none;
+/* The one moment of motion: the network's lines draw in from their first stop. */
+@media (prefers-reduced-motion: no-preference) {
+  .network .track {
+    animation: draw-line 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .network li:nth-child(2) .track { animation-delay: 0.08s; }
+  .network li:nth-child(3) .track { animation-delay: 0.16s; }
+  .network li:nth-child(4) .track { animation-delay: 0.24s; }
+  .network li:nth-child(5) .track { animation-delay: 0.32s; }
+  .network li:nth-child(6) .track { animation-delay: 0.4s; }
+  @keyframes draw-line {
+    from { clip-path: inset(0 100% 0 0 round 999px); }
+    to { clip-path: inset(0 0 0 0 round 999px); }
   }
 }
